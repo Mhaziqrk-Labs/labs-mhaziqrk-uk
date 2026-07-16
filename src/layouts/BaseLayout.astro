@@ -62,11 +62,6 @@ const navItems = [
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <title>{pageTitle}</title>
-    <script>
-      import { registerSW } from 'virtual:pwa-register';
-
-      registerSW({ immediate: true });
-    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

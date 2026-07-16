@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tallyFormId = import.meta.env.PUBLIC_TALLY_FORM_ID || 'default-intake';
+const tallySrc = `https://tally.so/embed/${tallyFormId}?originPage=intake&source=website`;
+---
+
+<BaseLayout
+  title="Architecture intake"
+  description="Start a mhaziqrk labs architecture discovery request for secure infrastructure, automation, and full-stack delivery."
+  showIntake={false}
+>
+  <section class="content-width intake-page">
+    <div class="intake-page-header">
+      <p class="eyebrow">Architecture intake</p>
+      <h1>Tell us where the system is under pressure.</h1>
+      <p>
+        This form captures the technical context, business impact, timeline, and preferred next step so the discovery call can stay focused.
+      </p>
+    </div>
+
+    <div class="glass-panel intake-frame-panel" data-tally-loader data-tally-src={tallySrc}>
+      <div class="intake-load-state">
+        <p class="section-label">Discovery form</p>
+        <h2>Open the full architecture intake.</h2>
+        <p>
+          Share the project context, technical pressure, timeline, and preferred next step so we can qualify fit before discovery.
+        </p>
+        <button class="button-primary" type="button" data-load-tally>Start intake <span aria-hidden="true">&#8599;</span></button>
+        <a class="text-link" href={`https://tally.so/r/${tallyFormId}`} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const loader = document.querySelector('[data-tally-loader]');
+    const button = document.querySelector('[data-load-tally]');
+
+    button?.addEventListener('click', () => {
+      if (!(loader instanceof HTMLElement)) return;
+      const baseSrc = loader.dataset.tallySrc;
+      if (!baseSrc) return;
+
+      const iframeUrl = new URL(baseSrc);
+      const pageUrl = new URL(window.location.href);
+      iframeUrl.searchParams.set('originPage', pageUrl.pathname);
+
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'source', 'project'].forEach((key) => {
+        const value = pageUrl.searchParams.get(key);
+        if (value) iframeUrl.searchParams.set(key, value);
+      });
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'intake-frame';
+      iframe.title = 'mhaziqrk labs architecture discovery form';
+      iframe.src = iframeUrl.toString();
+      iframe.loading = 'eager';
+      iframe.dataset.tallyIframe = '';
+      loader.replaceChildren(iframe);
+    });
+  </script>
+</BaseLayout>

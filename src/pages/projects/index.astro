@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const labs = (await getCollection('labs')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Projects" description="Technical project blueprints from mhaziqrk labs." showIntake={false}>
+  <section class="content-width projects-hero">
+    <p class="eyebrow">Project library</p>
+    <h1>Systems you can inspect before you buy.</h1>
+    <p>Every project starts with a business friction, moves through an architectural solution, and ends with the production warnings that make deployment real.</p>
+  </section>
+
+  <section class="content-width project-list" aria-label="All projects">
+    {labs.map((lab, index) => (
+      <a class="project-list-item" href={`/labs/${lab.id}`}>
+        <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <p class="section-label">{lab.data.difficulty} / {lab.data.tags.slice(0, 2).join(' / ')}</p>
+          <h2>{lab.data.title}</h2>
+          <p>{lab.data.description}</p>
+        </div>
+        <span class="project-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

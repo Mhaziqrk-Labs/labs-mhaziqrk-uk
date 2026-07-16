@@ -1,0 +1,99 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const labs = await getCollection('labs');
+
+  return labs.map((lab) => ({
+    params: { slug: lab.id },
+    props: { lab },
+  }));
+}
+
+const { lab } = Astro.props;
+const { Content } = await render(lab);
+const formatDate = new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric' });
+const intakeHref = `/intake?source=project&project=${encodeURIComponent(lab.id)}`;
+const pageTitle = lab.data.seoTitle ?? lab.data.title;
+const pageDescription = lab.data.seoDescription ?? lab.data.description;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(lab.data.image ?? '/logo.png', Astro.site);
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: lab.data.title,
+  description: pageDescription,
+  image: imageUrl.href,
+  datePublished: lab.data.pubDate.toISOString(),
+  dateModified: (lab.data.updatedDate ?? lab.data.pubDate).toISOString(),
+  author: {
+    '@type': 'Person',
+    name: 'Haziq Rohaizan',
+    url: 'https://www.linkedin.com/in/mhaziqrk/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'mhaziqrk labs',
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/logo.png', Astro.site).href,
+    },
+  },
+  mainEntityOfPage: canonicalUrl.href,
+  keywords: lab.data.tags.join(', '),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  image={lab.data.image}
+  type="article"
+  publishedTime={lab.data.pubDate}
+  modifiedTime={lab.data.updatedDate ?? lab.data.pubDate}
+  tags={lab.data.tags}
+  showIntake={false}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+  <article class="content-width detail-page">
+    <a class="text-link" href="/projects"><span aria-hidden="true">&#8592;</span> Back to projects</a>
+    <header class="detail-header">
+      <div>
+        <p class="eyebrow">{lab.data.difficulty} / {formatDate.format(lab.data.pubDate)}</p>
+        <h1>{lab.data.title}</h1>
+        <p class="detail-lede">{lab.data.description}</p>
+      </div>
+      <div class="detail-problem">
+        <p class="section-label">Target business friction</p>
+        <p>{lab.data.problemSummary}</p>
+      </div>
+    </header>
+
+    <div class="detail-layout">
+      <div class="surface-panel detail-article">
+        <div class="lab-prose"><Content /></div>
+        <section id="discovery" class="discovery-section">
+          <p class="section-label">Architecture discovery</p>
+          <h2>Deploy it yourself, or bring us in.</h2>
+          <p>Every blueprint is written to be useful on its own. When the edge cases become your business-critical path, use the form to start a conversation.</p>
+          <p class="quote-note">Custom production deployment models, SLA agreements, and implementation pricing are available exclusively upon completing an architecture discovery consultation.</p>
+          <div class="glass-panel intake-cta-panel">
+            <p class="section-label">Project intake</p>
+            <h3>Open the full discovery form.</h3>
+            <p>This keeps the request focused and carries this project as lead attribution.</p>
+            <a class="button-primary" href={intakeHref}>Start project intake <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="glass-panel detail-aside">
+        <p class="section-label">Project map</p>
+        <div class="tag-list">
+          {lab.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+        <a class="button-primary detail-cta" href={intakeHref}>Discuss deployment <span aria-hidden="true">&#8599;</span></a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

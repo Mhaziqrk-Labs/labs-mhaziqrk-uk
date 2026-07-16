@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  labs: CollectionEntry<'labs'>[];
+}
+
+const { labs } = Astro.props;
+const formatDate = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+---
+
+<div class="carousel" data-project-carousel>
+  <div class="carousel-viewport">
+    {labs.map((lab, index) => (
+      <article class="project-slide" data-project-slide="true" hidden={index !== 0}>
+        <div class="project-slide-copy">
+          <p class="section-label">{formatDate.format(lab.data.pubDate)} / {lab.data.difficulty}</p>
+          <h3>{lab.data.title}</h3>
+          <p>{lab.data.description}</p>
+          <div class="tag-list" aria-label="Project technologies">
+            {lab.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+          <div class="hero-actions">
+            <a class="button-secondary" href={`/labs/${lab.id}`}>Read the tutorial <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+        <div class="project-slide-problem">
+          <p class="section-label">Target business friction</p>
+          <p>{lab.data.problemSummary}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  {labs.length > 1 && <div class="carousel-controls">
+    <span class="carousel-status" data-carousel-status>01 / {String(labs.length).padStart(2, '0')}</span>
+    <div class="carousel-buttons">
+      <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous project">&#8592;</button>
+      <button class="carousel-button" type="button" data-carousel-next aria-label="Next project">&#8594;</button>
+    </div>
+  </div>}
+</div>
+
+<script>
+  const carousels = document.querySelectorAll('[data-project-carousel]');
+
+  carousels.forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-project-slide]'));
+    const status = carousel.querySelector('[data-carousel-status]');
+    const previous = carousel.querySelector('[data-carousel-prev]');
+    const next = carousel.querySelector('[data-carousel-next]');
+    let active = 0;
+
+    const show = (index: number) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = slideIndex !== active;
+        slide.setAttribute('aria-hidden', String(slideIndex !== active));
+      });
+      if (status) status.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    };
+
+    previous?.addEventListener('click', () => show(active - 1));
+    next?.addEventListener('click', () => show(active + 1));
+    show(0);
+  });
+</script>

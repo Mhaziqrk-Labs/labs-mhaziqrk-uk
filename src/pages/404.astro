@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The requested mhaziqrk labs page could not be found."
+  showIntake={false}
+>
+  <section class="content-width not-found-page">
+    <p class="eyebrow">404 / route missing</p>
+    <h1>This page is not in the lab.</h1>
+    <p>
+      The route may have moved, or the project link is no longer active. Start from the project library or open the architecture intake.
+    </p>
+    <div class="hero-actions">
+      <a class="button-primary" href="/projects">View projects <span aria-hidden="true">&#8594;</span></a>
+      <a class="button-secondary" href="/intake?source=404">Open architecture intake</a>
+    </div>
+  </section>
+</BaseLayout>

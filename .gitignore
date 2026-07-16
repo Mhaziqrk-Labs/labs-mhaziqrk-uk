@@ -13,9 +13,21 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# local package manager config
+.npmrc
+
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+
+# deployment/local tool state
+.vercel/
+.netlify/
+.lighthouseci/
+coverage/
+playwright-report/
+test-results/
 
 # macOS-specific files
 .DS_Store

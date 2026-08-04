@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import FeatureShaderCards from '../components/ui/feature-shader-cards';
 import NodeTopologyCanvas from '../components/NodeTopologyCanvas.astro';
 import ProjectCarousel from '../components/ProjectCarousel.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -40,23 +42,7 @@ const featuredLabs = labs.filter((lab) => lab.data.featured);
       </div>
       <p>We translate operational friction into systems that are observable, repeatable, and ready for real-world deployment.</p>
     </div>
-    <div class="solution-grid">
-      <article class="solution-item">
-        <span class="solution-number">01 / secure foundations</span>
-        <h3>Network environments</h3>
-        <p>Hard-engineered routing, firewall, and branch infrastructure that replaces fragile defaults with deliberate control.</p>
-      </article>
-      <article class="solution-item">
-        <span class="solution-number">02 / repeatable operations</span>
-        <h3>Automation pipelines</h3>
-        <p>Versioned workflows that reduce manual drift, create audit trails, and make reliable changes easier to repeat.</p>
-      </article>
-      <article class="solution-item">
-        <span class="solution-number">03 / useful interfaces</span>
-        <h3>Full-stack applications</h3>
-        <p>Focused web systems that connect complex infrastructure to the people who operate and depend on it.</p>
-      </article>
-    </div>
+    <FeatureShaderCards client:only="react" />
   </section>
 
   <section class="section content-width" id="projects">
@@ -84,7 +70,7 @@ const featuredLabs = labs.filter((lab) => lab.data.featured);
         <p class="about-role">Infrastructure / automation / full-stack delivery</p>
         <div class="team-list" aria-label="Project team">
           <article class="team-member">
-            <img class="team-photo" src="/haziq.jpg" alt="Haziq Rohaizan" width="736" height="888" loading="lazy" />
+            <Image class="team-photo" src="/haziq.jpg" alt="Haziq Rohaizan" width={736} height={888} loading="lazy" />
             <div>
               <span>01</span>
               <h3>Haziq Rohaizan</h3>
